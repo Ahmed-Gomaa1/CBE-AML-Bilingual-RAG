@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Raw & processed PDFs (keep manifest & eval tracked, ignore heavy/public PDFs)
+data/raw/
+data/processed/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
