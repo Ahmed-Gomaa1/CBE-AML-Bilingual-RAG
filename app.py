@@ -83,15 +83,6 @@ with st.sidebar:
         st.session_state["messages"] = []
         st.rerun()
 
-    st.divider()
-    st.markdown("### 📊 Verified Benchmarks")
-    c1, c2 = st.columns(2)
-    c1.metric("Faithfulness", "100%")
-    c2.metric("Refusal Acc.", "100%")
-    c3, c4 = st.columns(2)
-    c3.metric("Doc Recall@5", "96%")
-    c4.metric("Correctness", "80%")
-
 # --- Hero Header ---
 st.markdown(
     """
