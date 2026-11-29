@@ -24,6 +24,7 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
   .hero {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
     color: #f8fafc;
@@ -48,13 +49,25 @@ CUSTOM_CSS = """
     background: #f8fafc;
     border-left: 4px solid #0284c7;
     border-radius: 8px;
-    padding: 10px 14px;
+    padding: 12px 16px;
     margin-top: 8px;
     color: #0f172a;
   }
-  .cite-title { font-weight: 700; font-size: 0.86rem; color: #0369a1; margin-bottom: 4px; }
-  .cite-quote { font-size: 0.9rem; color: #334155; font-style: italic; line-height: 1.55; }
-  .rtl-box { direction: auto; unicode-bidi: plaintext; font-size: 1.02rem; line-height: 1.7; }
+  .cite-title { font-weight: 700; font-size: 0.88rem; color: #0369a1; margin-bottom: 6px; }
+  .cite-quote {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 0.95rem;
+    color: #334155;
+    font-style: normal;
+    line-height: 1.8;
+  }
+  .rtl-box {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    direction: auto;
+    unicode-bidi: plaintext;
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)

@@ -13,6 +13,31 @@ Built with a **Data Engineering-first** architecture: automated PDF text-quality
 
 ---
 
+## Regulatory Scope & Topics Covered
+
+The knowledge base covers **publicly published** banking and financial compliance regulations across three core domains (29 documents, 883 pages):
+
+1. **Egyptian AML/CFT & Customer Due Diligence (CBE & EMLCU)**
+   * Anti-Money Laundering Law & Executive Regulations
+   * Customer Due Diligence (CDD / KYC) for banks and periodic customer data updates
+   * Beneficial Ownership (UBO) identification guidelines
+   * Politically Exposed Persons (PEPs) and Negative / Sanctions Lists
+   * AML/CFT controls for money exchange companies and remittance providers
+
+2. **Digital Banking, Payments & Financial Inclusion (CBE & EMLCU)**
+   * Electronic KYC (E-KYC) & Digital Financial Identity (DFI / Global PIN) rules
+   * CDD procedures for Mobile Payments, Prepaid Cards, and Financial Inclusion products
+   * Agent Banking regulations
+   * Governance and Internal Control frameworks for Payment Service Providers (PSPs) and Payment System Operators (PSOs)
+
+3. **International AML/CFT & Tax Compliance Standards (FATF & IRS FATCA)**
+   * FATF 40 Recommendations
+   * FATF Risk-Based Approach (RBA) guidance for effective supervision and enforcement
+   * FATF Guidance on Digital Identity
+   * FATCA XML Schema v2.0 reporting rules (Form 8966) and Intergovernmental Agreements (IGAs)
+
+---
+
 ## Architecture
 
 ```mermaid
