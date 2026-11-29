@@ -92,29 +92,18 @@ with st.sidebar:
     c3.metric("Doc Recall@5", "96%")
     c4.metric("Correctness", "80%")
 
-    st.caption(
-        "**Stack:** `pgvector` (Neon) · `multilingual-e5-small` · "
-        "Weighted RRF Hybrid Search · `mmarco` Cross-Encoder · Gemini + Pydantic"
-    )
-    st.caption("📚 Corpus: 29 public PDFs · 2,564 chunks (AR + EN)")
-    st.markdown(
-        "[GitHub Repository](https://github.com/Ahmed-Gomaa1/-CBE-AML-Bilingual-RAG-)"
-    )
-
 # --- Hero Header ---
 st.markdown(
     """
     <div class="hero">
-      <h1>🏦 CBE & AML Bilingual Regulatory RAG</h1>
+      <h1>CBE &amp; AML Bilingual Regulatory RAG 🏦</h1>
       <p>
-        Citation-grounded Arabic &amp; English Q&amp;A over public <b>Central Bank of Egypt (CBE)</b>,
-        <b>EMLCU</b>, <b>FATF</b>, and <b>FATCA</b> regulations. Answers strictly from retrieved
-        passages with exact page citations — refuses when no evidence exists.
+        Citation-grounded Arabic &amp; English Q&amp;A over public Central Bank of Egypt (CBE),
+        EMLCU, FATF, and FATCA regulations.
       </p>
       <div class="pill-row">
         <span class="pill">Arabic + English + Cross-Lingual</span>
         <span class="pill">Hybrid Search + Cross-Encoder Rerank</span>
-        <span class="pill">Zero-Hallucination Refusal</span>
       </div>
     </div>
     """,

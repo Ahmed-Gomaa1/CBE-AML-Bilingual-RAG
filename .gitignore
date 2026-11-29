@@ -5,9 +5,12 @@ __pycache__/
 venv/
 .env
 
-# Raw & processed PDFs (keep manifest & eval tracked, ignore heavy/public PDFs)
+# Raw & processed PDFs + local notes
 data/raw/
 data/processed/
+docs/
+.env.example
+DECISIONS.md
 
 # OS / IDE
 .DS_Store
