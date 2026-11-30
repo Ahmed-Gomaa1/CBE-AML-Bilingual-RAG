@@ -39,8 +39,15 @@ def main(limit: int | None, batch_size: int) -> None:
 
         for start in range(0, len(pending), batch_size):
             batch = pending[start : start + batch_size]
-            # E5 models require "passage: " prefix for document chunks
-            passages = [f"passage: {c['text']}" for c in batch]
+            # v5: Prepend deterministic document metadata context before E5 passage embedding
+            passages = [
+                (
+                    f"passage: [{c['authority']} | {c['title']}"
+                    f"{' | ' + c['article_hint'] if c.get('article_hint') else ''}] "
+                    f"{c['text']}"
+                )
+                for c in batch
+            ]
             vectors = model.encode(
                 passages, normalize_embeddings=True, show_progress_bar=False
             )
