@@ -1,5 +1,10 @@
 # CBE & AML Bilingual Regulatory RAG Assistant (Arabic + English)
 
+[![CI](https://github.com/Ahmed-Gomaa1/-CBE-AML-Bilingual-RAG-/actions/workflows/ci.yml/badge.svg)](https://github.com/Ahmed-Gomaa1/-CBE-AML-Bilingual-RAG-/actions/workflows/ci.yml)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://cbe-aml-bilingual-rag.streamlit.app/)
+
+**Live Demo:** [CBE & AML Regulatory RAG · Streamlit](https://cbe-aml-bilingual-rag.streamlit.app/)
+
 A production-style, citation-grounded **Retrieval-Augmented Generation (RAG)** system for **Central Bank of Egypt (CBE)**, **Egyptian Money Laundering Combating Unit (EMLCU)**, **FATF**, and **FATCA** public regulations.
 
 Built with a **Data Engineering-first** architecture: automated PDF text-quality gating & quarantine, dual-column Arabic normalization, structure-aware legal chunking, `pgvector` hybrid retrieval + cross-encoder reranking, Pydantic structured citations, and end-to-end evaluation.
@@ -71,6 +76,7 @@ flowchart LR
 | **v2** | Naive Hybrid (50/50 RRF + stopwords) | 72.0% (18/25) | 44.0% (11/25) | 0.2493 | Arabic/English stopwords polluted keyword rank |
 | **v3** | Clean Hybrid (No stopwords + 70/30 RRF) | 80.0% (20/25) | 56.0% (14/25) | 0.4000 | +4 pts Page Recall, +11.7% MRR |
 | **v4** | **Hybrid top-25 + Cross-Encoder Reranker** | **96.0% (24/25)** | **72.0% (18/25)** | **0.5180** | **+20 pts Page Recall, +44.7% MRR vs Baseline** |
+| **v5** | v4 + Metadata-Prepended Contextual Embedding | 96.0% (24/25) | 72.0% (18/25) | 0.5033 | Fixed cross-lingual `Q22`; slight MRR drop (-0.015) from repeated doc titles |
 
 ### 2. End-to-End RAG Evaluation (`eval/eval_results.csv` — 30 Questions)
 
@@ -101,6 +107,10 @@ flowchart LR
 ├── eval/
 │   ├── questions.csv           # 30 golden Q&A pairs (AR, EN, cross-lingual, unanswerable)
 │   └── eval_results.csv        # Per-question E2E evaluation results
+├── tests/
+│   ├── test_clean_arabic.py    # Unit tests for Arabic normalization, quality gate & headers
+│   └── test_chunker.py         # Unit tests for structure-aware chunking & metadata
+├── .github/workflows/ci.yml    # GitHub Actions CI running pytest on push/PR
 └── src/
     ├── clean_arabic.py         # Arabic quality gate, NFKC, normalization, header stripping
     ├── ingest.py               # PDF -> cleaned pages.jsonl + quarantined_pages.jsonl
